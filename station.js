@@ -68,8 +68,8 @@ function station(k){
   }).catch(()=>{if(id.isConnected){id.innerHTML='';$('cy').innerHTML='<h3>Lines through here</h3>'+lineMap([me])+'<p class="mut">Station notes didn’t load. Check your signal and open this page again.</p>'}});
 }
 function about(r){
-  const m=mt.get(r.o.no),t=now(),w=m?Math.ceil(m.t-t):0,nm=c=>{const k=T.code.indexOf(c);return k>=0?S(k):''},e=m?.sure?2:5,x=Live.pos(r,t),k=T.km.findIndex(v=>v>x);
-  sheet(nice(r.o.name),kv([['Train number',r.o.no],['Now',k>0?`Near ${S(x-T.km[k-1]<T.km[k]-x?k-1:k)}`:''],['Running',r.delay>4?dur(r.delay)+' late':'On time'],[m?VERB[m.kind]:'Overtake',m?`${hm(m.t-e)} to ${hm(m.t+e)}${w>0?', in '+dur(w):''}`:r.dir<0?'':'None on the stretch checked'],['Where',m?place(m):''],['Coming from',nm(r.o.from)],['Going to',nm(r.o.to)]])
+  const m=mt.get(r.o.no),t=now(),w=m?Math.ceil(m.t-t):0,nm=c=>{const k=T.code.indexOf(c);return k>=0?S(k):''},e=m?.own?1:m?.sure?2:5,x=Live.pos(r,t),k=T.km.findIndex(v=>v>x);
+  sheet(nice(r.o.name),kv([['Train number',r.o.no],['Now',k>0?`Near ${S(x-T.km[k-1]<T.km[k]-x?k-1:k)}`:''],['Speed',r.X&&Live.speed(r.X,t)>=3?`${Math.round(Live.speed(r.X,t))} km/h`:r.X?'Standing':''],['Last seen',r.X?(a=>a<1.5?`${Math.round(a*60)} s ago`:dur(Math.round(a))+' ago')(Math.max(0,clock()-r.X.seen)):''],['Running',r.delay>4?dur(r.delay)+' late':'On time'],[m?VERB[m.kind]:'Overtake',m?`${hm(m.t-e)} to ${hm(m.t+e)}${w>0?', in '+dur(w):''}`:r.dir<0?'':'None on the stretch checked'],['Where',m?place(m):''],['Coming from',nm(r.o.from)],['Going to',nm(r.o.to)]])
     +(r.sure?'':'<p>Only one station ahead has seen this train, so its position and direction are a best guess.</p>')+(sample?'':'<button class="btn alt" id="fol">Follow this train instead</button>'));
   if($('fol'))$('fol').onclick=()=>{D.close();load(r.o.no)};
 }
