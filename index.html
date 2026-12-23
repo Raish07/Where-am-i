@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aamna Saamna</title>
-<meta name="claude:search" content="Live train tracker for Indian railfans. Pick a train and see it move down a track with every station, trains on the next track, crossings and overtakes, a side-view close-up and station pages with history and city notes. Vertical scrolling track with stations, side tracks and moving coaches seen from above, maroon header. Opens with a sample ride.">
+<meta name="claude:search" content="Live train tracker for Indian railfans. Pick a train and see it move down a track with every station, trains on the next track, crossings and overtakes, station pages with history and city notes. Still vertical track with stations and side tracks, coaches seen from above gliding along it, maroon header. Opens with a sample ride.">
 <meta name="theme-color" content="#8c1829">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <style>
@@ -19,7 +19,7 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 </style></head><body>
 <style>
 #home{min-height:100svh;display:flex;flex-direction:column}
-.sky{background:#8c1829;color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-left,0px)) 0;position:relative;overflow:hidden}
+.sky{background:#8c1829;color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-left,0px)) 30px;position:relative;overflow:hidden}
 .col{width:100%;max-width:560px;margin-inline:auto}
 .brand{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px}
 .brand button{min-height:44px;padding:0 15px;border-radius:22px;background:#ffffff26;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
@@ -27,7 +27,6 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 #home h1{font-size:clamp(27px,7.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:20px 0 16px;text-wrap:balance}
 .ask{position:relative;z-index:2}.ask input{width:100%;height:60px;border:0;border-radius:18px;background:#fff;color:#10162b;padding:0 18px 0 52px;font-size:18px;font-weight:500;box-shadow:0 8px 24px #3d081759}
 .ask input::placeholder{color:#636b80}.ask input:focus-visible{outline:3px solid #ffb199}.ask>svg{position:absolute;left:18px;top:19px;color:#8c1829}
-#hc{display:block;width:calc(100% + 40px);margin:22px -20px 0;height:clamp(170px,27svh,240px)}
 .under{padding:22px 20px calc(28px + env(safe-area-inset-bottom,0px));flex:1}
 .under h2{font-size:18px;font-weight:700;margin-bottom:6px}
 .tr{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);min-height:64px}
@@ -40,7 +39,7 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 <div class="brand"><span>Aamna Saamna</span><button id="conn" class="press"><i></i><span id="connt">Connect live</span></button></div>
 <h1>See your train, and every train around it</h1>
 <div class="ask"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="text" aria-label="Your train number or name" placeholder="Your train number or name" autocomplete="off" enterkeyhint="go"></div>
-</div><canvas id="hc" aria-hidden="true"></canvas></div>
+</div></div>
 <div class="under"><div class="col"><p id="note" role="status" hidden></p><button class="btn" id="try">Try a sample ride</button><h2 id="lt">Popular trains</h2><div id="res"></div>
 <p class="fine">Estimates only, never for safety decisions.<br><button id="abt">How it works and data credits</button></p></div></div>
 </section>
@@ -52,19 +51,20 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 #late{font-size:14px;font-weight:600;background:#ffffff26;border-radius:8px;padding:4px 9px;margin:0 6px;white-space:nowrap}#late.late{background:#ffd27a;color:#4a2600}#late:empty{display:none}
 #gps svg{border-radius:50px}#gps[aria-pressed=true]{color:#8ff0b5}#upd.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .mid{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
-#cam{position:relative;height:clamp(170px,28svh,260px);flex:none;overflow:hidden;z-index:3;transition:height .3s cubic-bezier(.2,.8,.2,1)}#cam.shut{height:0;overflow:visible}#cam.shut canvas{display:none}
-#cv{width:100%;height:100%;display:block}#cx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:40px;background:#fffffff0;color:#10162b;display:grid;place-items:center;box-shadow:0 2px 8px #0003}#cx::after{content:"";position:absolute;inset:-4px}#cam.shut #cx{top:46px}#cam.shut #cx svg{transform:rotate(180deg)}
 #key3{display:flex;justify-content:center;gap:20px;padding:8px 10px;font-size:14px;font-weight:600;background:var(--bg);box-shadow:0 2px 6px #0000001f;z-index:2}#key3 span{display:flex;align-items:center;gap:7px;white-space:nowrap}#key3 i{width:18px;height:9px;border-radius:3px}
 #scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;overscroll-behavior:contain;outline-offset:-3px}
 #rail{position:relative;max-width:620px;margin-inline:auto;overflow:hidden}
-#tk{position:absolute;left:0;width:164px;pointer-events:none}
+#tk{position:absolute;left:0;top:20px;width:164px;background-size:164px 108px;pointer-events:none}
+#pfs i{position:absolute;left:44.5px;width:108px;height:60px;margin-top:-30px;pointer-events:none}#pfs i::before,#pfs i::after{content:"";position:absolute;top:0;bottom:0;width:10.5px;border-radius:1.5px;background:var(--pf);box-shadow:1px 3px 0 #00000030}#pfs i::before{left:0;border-right:1.5px solid var(--ps)}#pfs i::after{right:0;border-left:1.5px solid var(--ps)}#pfs .big{height:192px;margin-top:-96px}#pfs .big::before,#pfs .big::after{background:linear-gradient(var(--rf),var(--rf)) center/8px 60% no-repeat,var(--pf)}
+.run{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;will-change:transform;transition:transform 1.4s ease-in-out}.fast .run{transition:transform 1s linear}.run canvas{position:absolute}.run.maybe canvas{opacity:.6}
+.ln{position:absolute;height:2px;margin-top:-1px;background:var(--c);transform-origin:0 50%}.run.me{--c:#a81c2e;z-index:2}
 .stn{position:absolute;left:0;right:0;height:50px;margin-top:-25px;padding:0 14px 0 176px;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
 .stn b{font-size:15px;font-weight:500;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.stn.halt b{font-weight:700;font-size:18px;color:var(--ink)}.stn small{font-size:14px;color:var(--soft)}
 .stn .tm{position:absolute;left:0;width:43px;text-align:center;font-size:13px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums;line-height:1.35}.stn.halt .tm{color:var(--ink);font-weight:700}.stn.past{opacity:.62}
-#chips>button,#me{position:absolute;left:164px;top:0;max-width:calc(100% - 172px);line-height:1.22}
-#chips>button{height:44px;margin-top:-22px;padding:0 13px;border-radius:12px;background:var(--bg);border:2px solid var(--c);display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 8px #0000001f}
-#chips b,#chips small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}#chips b{font-size:15px;font-weight:600}#chips small{font-size:14px;font-weight:600;color:var(--c)}
-.opp{--c:var(--opp)}.same{--c:var(--same)}.none{--c:var(--grey)}#chips .maybe{border-style:dashed}
+#runs button,#me{pointer-events:auto;transition:transform .5s;position:absolute;left:164px;top:0;max-width:calc(100% - 172px);line-height:1.22}
+#runs button{height:44px;margin-top:-22px;padding:0 13px;border-radius:12px;background:var(--bg);border:2px solid var(--c);display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 8px #0000001f}
+#runs b,#runs small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}#runs b{font-size:15px;font-weight:600}#runs small{font-size:14px;font-weight:600;color:var(--c)}
+.opp{--c:var(--opp)}.same{--c:var(--same)}.none{--c:var(--grey)}#runs .maybe button{border-style:dashed}#runs button.now{background:var(--c)}#runs button.now b,#runs button.now small{color:var(--bg)}
 #me{height:36px;margin-top:-18px;border-radius:12px;padding:0 13px;background:#a81c2e;color:#fff;display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;box-shadow:0 2px 8px #0003;white-space:nowrap}#me span:last-child{font-weight:500}
 #edge{position:absolute;left:176px;right:14px;font-size:14px;color:var(--soft);line-height:1.35;transform:translateY(-50%)}
 #find{position:absolute;right:14px;bottom:14px;height:46px;padding:0 18px 0 14px;border-radius:23px;background:var(--btn);color:#fff;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px #0005;z-index:3}
@@ -90,11 +90,10 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--blue);font-w
 <section id="ride" hidden>
 <div class="bar"><button id="back" class="press" aria-label="Choose another train"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div id="mine"><b></b><span></span></div><span id="late"></span><button id="gps" aria-pressed="false" aria-label="I'm on board, use my GPS"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button><button id="upd" aria-label="Refresh"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div>
 <div class="mid">
-<div id="cam"><canvas id="cv" role="img" aria-label="Side view of your train on the move"></canvas><button id="cx" aria-label="Hide side view"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button></div>
 <div id="key3"><span><i style="background:#1f58b5"></i>Towards you</span><span><i style="background:#a81c2e"></i>You</span><span><i style="background:#d5721a"></i>Same way</span></div>
 <p id="msg" role="status" hidden></p>
 <div id="prog" hidden role="status"><b>Finding your train</b><div class="track"><i></i></div></div>
-<div id="scroll" tabindex="0" aria-label="Track with stations and trains, in running order"><div id="rail"><canvas id="tk" aria-hidden="true"></canvas><div id="stns"></div><div id="edge"></div><div id="chips"></div><div id="me"><span>You</span><span></span></div></div></div>
+<div id="scroll" tabindex="0" aria-label="Track with stations and trains, in running order"><div id="rail"><div id="tk"></div><div id="pfs"></div><div id="stns"></div><div id="edge"></div><div id="runs"></div></div></div>
 <button id="find" class="press" hidden><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>My train</button>
 </div>
 <div id="bot"><button id="next"><div class="cd"><span id="cn"></span><span id="cu"></span></div><div><div id="nn"></div><div id="np"></div></div></button><span id="ago"></span><button class="btn" id="skip" hidden>Skip to it</button></div>
@@ -110,11 +109,11 @@ dialog::backdrop{background:#0b102080;transition:opacity .3s}@media(min-width:90
 #key{width:100%;height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:0 16px;margin-top:6px}#key:focus{border-color:var(--blue);outline:0}#ke{color:var(--hot);font-weight:600;margin-top:8px}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="dc"></div></dialog>
-<script src="data.js?v=2"></script>
-<script src="facts.js?v=2"></script>
-<script src="live.js?v=2"></script>
-<script src="draw.js?v=2"></script>
-<script src="ride.js?v=2"></script>
-<script src="station.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="facts.js?v=3"></script>
+<script src="live.js?v=3"></script>
+<script src="draw.js?v=3"></script>
+<script src="ride.js?v=3"></script>
+<script src="station.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body></html>
