@@ -47,7 +47,7 @@ const Live = {
   },
   // Station boards -> meetings with my train
   meets(T, probes, boards, now) {
-    const seen = new Map(), out = [];
+    const seen = new Map(), out = [], runs = out.runs = [], last = T.km.at(-1);
     boards.forEach((b, i) => { for (const x of b?.trains || []) {
       const l = x.live || {}; if (x.train.number === T.no || l.type === 'cancelled') continue;
       let a = Live.min(l.expectedArrivalTime), p = Live.min(l.departedAt) ?? Live.min(l.expectedDepartureTime);
@@ -72,6 +72,13 @@ const Live = {
         const v = (p[n - 1].x - p[0].x) / Math.max(1, p[n - 1].a - p[0].d); pts.push([p[n - 1].d + 25, p[n - 1].x + 25 * v]);
       }
       const pos = t => { let j = 0; while (j < pts.length - 2 && pts[j + 1][0] < t) j++; const [a, b] = [pts[j], pts[j + 1]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0] || 1))) };
+      // the whole run, stretched a little both ways at its own speed so the map can show it between and beyond boards
+      const show = pts.slice(), f = pts[0], l = pts.at(-1), g = pts.find(q => q[1] !== f[1]), v = g ? (g[1] - f[1]) / Math.max(1, g[0] - pts.filter(q => q[1] === f[1]).at(-1)[0]) : 0;
+      if (v) {
+        const back = dir < 0 ? Math.min(45, (last - f[1]) / -v) : Math.min(45, f[1] / v); if (back > 0) show.unshift([f[0] - back, f[1] - back * v]);
+        if (dir > 0) { const on = Math.min(30, (last - l[1]) / v); if (on > 0) show.push([l[0] + on, l[1] + on * v]) }
+      }
+      runs.push({ o: e.o, dir, sure: e.sure, delay: e.delay, pts: show, a: show[0][0], z: show.at(-1)[0] });
       const from = Math.max(now, pts[0][0]), to = Math.min(end, pts.at(-1)[0]); let was = null;
       for (let t = from; t <= to + .01; t += .1) {
         const g = pos(t) - mine(t), s = Math.abs(g) < .02 ? 0 : Math.sign(g);
@@ -86,6 +93,9 @@ const Live = {
     }
     return out.sort((a, b) => a.t - b.t);
   },
+  // where a run is at time t, and when it passes a distance (null if it doesn't)
+  pos(r, t) { const p = r.pts; let j = 0; while (j < p.length - 2 && p[j + 1][0] < t) j++; const a = p[j], b = p[j + 1] || a; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0] || 1))) },
+  when(r, x) { const p = r.pts; for (let j = 0; j < p.length - 1; j++) { const [a, u] = p[j], [b, w] = p[j + 1]; if (Math.min(u, w) <= x + .01 && Math.max(u, w) >= x - .01) return u === w ? [a, b] : [a + (b - a) * (x - u) / (w - u), a + (b - a) * (x - u) / (w - u)] } return null },
   at(T, t) {
     const n = T.st.length;
     if (t < T.dep[0]) return { k: 0, f: 0, wait: true };
