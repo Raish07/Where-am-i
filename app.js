@@ -9,7 +9,7 @@ const API='https://api.railradar.in/v1',PREVIEW=/claude|anthropic/i.test(locatio
 if(PREVIEW)store('as-key',null);
 let key=PREVIEW?'':store('as-key')||'',left=store('as-left'),names=null,recent=json('as-recent')||[],T=null,M=[],boards={},got=0,shift=0,skip=null,sample=false,busy=0,watch=null,pend=null,blocked=false,lineKey='',lock=null,buzzed='';
 const POP=[['12309','Rajendra Nagar Patna Rajdhani','Patna to New Delhi'],['12951','Mumbai Rajdhani','Mumbai to New Delhi'],['12301','Howrah Rajdhani','Howrah to New Delhi'],['12621','Tamil Nadu Express','Chennai to New Delhi'],['12137','Punjab Mail','Mumbai to Firozpur']];
-const nice=n=>String(n||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b[A-Z]{4,}\b/g,w=>w[0]+w.slice(1).toLowerCase()).replace(/\bExp\b/g,'Express').replace(/\s*-\s*/g,'–').replace(/\s+/g,' ').trim();
+const nice=n=>String(n||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(NEW|[A-Z]{4,})\b/g,w=>w[0]+w.slice(1).toLowerCase()).replace(/\bExp\b/g,'Express').replace(/\s*-\s*/g,'–').replace(/\s+/g,' ').trim();
 const S=k=>nice(T.names[k]).replace(/ Jn\.?$/,' Junction'),clock=()=>Date.now()/60000+330,now=()=>clock()+shift;
 const ico={cross:'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 20V5m0 0L4 9m4-4 4 4M16 4v15m0 0 4-4m-4 4-4-4"/></svg>',pass:'<svg width="18" height="18" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M6 19l6-6 6 6"/></svg>',go:'<svg width="20" height="20" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',me:'<svg width="17" height="17" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>'};
 /* ---------- data ---------- */
@@ -48,7 +48,7 @@ async function load(no){
 }
 function demo(){
   const n=clock(),iso=m=>new Date((n+m-330)*60000).toISOString(),q=SAMPLE;
-  const d={trainNumber:q.no,trainName:q.name,train:{type:'Rajdhani'},route:q.stops.map((x,i)=>({sequence:i+1,stationCode:x[0],stationName:x[1],scheduledArrival:iso(x[2]),scheduledDeparture:iso(x[3]),isHalt:!!x[4],distance:x[5]}))},b={};
+  const d={trainNumber:q.no,trainName:q.name,train:{type:'Rajdhani'},currentLocation:{sequence:3,status:'at-station'},route:q.stops.map((x,i)=>({sequence:i+1,stationCode:x[0],stationName:x[1],scheduledArrival:iso(x[2]),scheduledDeparture:iso(x[3]),isHalt:!!x[4],distance:x[5]}))},b={};
   for(const x of q.trains)for(const[c,a,l]of x[6])(b[c]??={trains:[]}).trains.push({train:{number:x[0],name:x[1],type:x[2],source:x[3],destination:x[4]},live:{type:'upcoming',expectedArrivalTime:iso(a),expectedDepartureTime:iso(l),delayMinutes:x[5]}});
   stopGps();shift=0;skip=null;sample=true;T=Live.train(d,n);T.ready=true;boards=b;got=n;solve();if(location.hash!=='#sample')location.hash='sample';show('ride');step(0);say('');frame(1);
 }
