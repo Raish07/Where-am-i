@@ -56,7 +56,7 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 #rail{position:relative;max-width:620px;margin-inline:auto;overflow:hidden}
 #tk{position:absolute;left:0;top:20px;width:164px;background-size:164px 108px;pointer-events:none}
 #pfs i{position:absolute;left:44.5px;width:108px;height:60px;margin-top:-30px;pointer-events:none}#pfs i::before,#pfs i::after{content:"";position:absolute;top:0;bottom:0;width:10.5px;border-radius:1.5px;background:var(--pf);box-shadow:1px 3px 0 #00000030}#pfs i::before{left:0;border-right:1.5px solid var(--ps)}#pfs i::after{right:0;border-left:1.5px solid var(--ps)}#pfs .big{height:192px;margin-top:-96px}#pfs .big::before,#pfs .big::after{background:linear-gradient(var(--rf),var(--rf)) center/8px 60% no-repeat,var(--pf)}
-.run{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;will-change:transform;transition:transform 1.4s ease-in-out}.fast .run{transition:transform 1s linear}.run canvas{position:absolute}.run.maybe canvas{opacity:.6}
+.run{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;will-change:transform;transition:transform 2s linear}.fast .run{transition:transform 1s linear}.run canvas{position:absolute}.run.maybe canvas{opacity:.6}
 .ln{position:absolute;height:2px;margin-top:-1px;background:var(--c);transform-origin:0 50%}.run.me{--c:#a81c2e;z-index:2}
 .stn{position:absolute;left:0;right:0;height:50px;margin-top:-25px;padding:0 14px 0 176px;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
 .stn b{font-size:15px;font-weight:500;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.stn.halt b{font-weight:700;font-size:18px;color:var(--ink)}.stn small{font-size:14px;color:var(--soft)}
@@ -74,7 +74,8 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 #next{flex:1;display:flex;align-items:center;gap:14px;min-height:54px}
 .cd{color:var(--c);font-weight:700;line-height:1;display:flex;align-items:baseline;gap:3px;flex:none}#cn{font-size:36px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}#cu{font-size:15px}#cn:empty,#cu:empty,#ago:empty{display:none}
 #next>div:last-child{flex:1}#nn{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#np{font-size:15px;color:var(--soft);line-height:1.3}
-#skip{flex:none;min-height:48px;padding:0 18px;border-radius:14px}#ago{font-size:13px;color:var(--soft);max-width:84px;text-align:right;line-height:1.3}
+#skip{flex:none;min-height:48px;padding:0 18px;border-radius:14px}#ago{font-size:13px;color:var(--soft);max-width:92px;min-height:44px;text-align:right;line-height:1.3;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}#ago.old{color:var(--hot);font-weight:600}
+.pc{display:grid;gap:10px;margin-bottom:12px}.pc button{border:2px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.35}.pc [aria-checked=true]{border-color:var(--btn);background:var(--tint)}.pc b,.pc span{display:block}.pc span{color:var(--soft);font-size:15px}
 .lm li{padding:8px 0}.lm b{font-weight:600;font-size:16px;padding-left:13px;border-left:5px solid var(--c);border-radius:2px}.lm div{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:8px;align-items:center;font-size:15px;color:var(--soft);margin-top:7px;line-height:1.25}.lm span:first-child{text-align:right}.lm i{height:16px;position:relative;background:linear-gradient(var(--c),var(--c)) center/100% 5px no-repeat}.lm i::after{content:"";position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;box-sizing:border-box;border-radius:16px;background:var(--bg);border:4px solid var(--c)}.lm .nl:not(.nr){background-position:right;background-size:50% 5px}.lm .nr:not(.nl){background-position:left;background-size:50% 5px}
 .nums{display:flex;gap:30px;margin:14px 0 6px}.nums b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.nums span{font-size:15px;color:var(--soft)}
 .nb{background:linear-gradient(#ffd21f,#f2bd0c);color:#17130a;border-radius:14px;padding:26px 16px;text-align:center;box-shadow:inset 0 0 0 4px #ffd21f,inset 0 0 0 6px #17130a}.nb b{display:block;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em}.nb span{font-weight:700;font-size:16px}
@@ -96,7 +97,7 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--blue);font-w
 <div id="scroll" tabindex="0" aria-label="Track with stations and trains, in running order"><div id="rail"><div id="tk"></div><div id="pfs"></div><div id="stns"></div><div id="edge"></div><div id="runs"></div></div></div>
 <button id="find" class="press" hidden><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>My train</button>
 </div>
-<div id="bot"><button id="next"><div class="cd"><span id="cn"></span><span id="cu"></span></div><div><div id="nn"></div><div id="np"></div></div></button><span id="ago"></span><button class="btn" id="skip" hidden>Skip to it</button></div>
+<div id="bot"><button id="next"><div class="cd"><span id="cn"></span><span id="cu"></span></div><div><div id="nn"></div><div id="np"></div></div></button><button id="ago"></button><button class="btn" id="skip" hidden>Skip to it</button></div>
 </section>
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:100%;max-height:88dvh;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1),overlay .32s allow-discrete,display .32s allow-discrete}
@@ -109,11 +110,11 @@ dialog::backdrop{background:#0b102080;transition:opacity .3s}@media(min-width:90
 #key{width:100%;height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:0 16px;margin-top:6px}#key:focus{border-color:var(--blue);outline:0}#ke{color:var(--hot);font-weight:600;margin-top:8px}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="dc"></div></dialog>
-<script src="data.js?v=3"></script>
-<script src="facts.js?v=3"></script>
-<script src="live.js?v=3"></script>
-<script src="draw.js?v=3"></script>
-<script src="ride.js?v=3"></script>
-<script src="station.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="facts.js?v=4"></script>
+<script src="live.js?v=4"></script>
+<script src="draw.js?v=4"></script>
+<script src="ride.js?v=4"></script>
+<script src="station.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body></html>
